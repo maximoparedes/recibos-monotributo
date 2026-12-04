@@ -3,7 +3,15 @@ import { auth } from "@/auth";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 const MAX_SIZE = 2 * 1024 * 1024; // 2MB
-const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp"];
+// La extensión sale del tipo MIME (ya validado), nunca del nombre de archivo que
+// manda el usuario: un nombre como "x.png/../../otro-usuario/logo" permitiría
+// escribir fuera de la carpeta propia en el storage.
+const EXTENSION_BY_TYPE: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+};
+const ALLOWED_TYPES = Object.keys(EXTENSION_BY_TYPE);
 
 export async function POST(request: Request) {
   const session = await auth();
@@ -33,7 +41,7 @@ export async function POST(request: Request) {
   }
 
   const userId = session.user.id;
-  const extension = file.name.split(".").pop() ?? "png";
+  const extension = EXTENSION_BY_TYPE[file.type];
   const path = `${userId}/logo.${extension}`;
   const buffer = Buffer.from(await file.arrayBuffer());
 
