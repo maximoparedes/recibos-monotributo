@@ -40,6 +40,9 @@ export default function NuevoComprobantePage() {
       return;
     }
 
+    // Navegación nativa a propósito: es una ruta de API que descarga el PDF,
+    // no una página de Next, así que router.push no sirve acá.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = `/api/comprobantes/${data.comprobante.id}/pdf`;
     router.push("/dashboard");
     router.refresh();
