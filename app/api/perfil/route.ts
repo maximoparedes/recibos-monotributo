@@ -4,10 +4,10 @@ import { auth } from "@/auth";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 const PerfilUpdateSchema = z.object({
-  nombre: z.string().trim().min(2),
+  nombre: z.string().trim().min(2).max(200),
   cuit: z.string().trim().regex(/^\d{2}-?\d{8}-?\d{1}$/, "CUIT invalido"),
-  domicilio: z.string().trim().min(3),
-  condicionIva: z.string().trim().min(2),
+  domicilio: z.string().trim().min(3).max(300),
+  condicionIva: z.string().trim().min(2).max(50),
 });
 
 export async function PATCH(request: Request) {
